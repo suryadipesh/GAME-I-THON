@@ -128,3 +128,105 @@ canvas {
   color: #64776b;
   margin-bottom: 0;
 }
+.game-footer {
+  margin-top: 22px;
+  color: #f5c76a;
+  font-size: 12px;
+}
+body::before {
+  content: "❄  ✦  ❄  ✧  ❄  ✦  ❄";
+  position: fixed;
+  top: 10px;
+  left: 0;
+  width: 100%;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 22px;
+  letter-spacing: 30px;
+  pointer-events: none;
+  animation: snowFloat 5s ease-in-out infinite alternate;
+}
+.scoreboard {
+  background: #fff8e9;
+  border: 3px solid #f5c76a;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 18px 0;
+  animation: scoreAppear 0.5s ease;
+}
+.scoreboard h2 {
+  color: #a83245;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 30px;
+}
+.scoreboard p {
+  color: #174536;
+  font-weight: 600;
+}
+#finalScore {
+  color: #a83245;
+  font-size: 55px;
+  margin: 5px;
+}
+.continue-button {
+  background: linear-gradient(135deg, #268451, #174536);
+  color: white;
+  border: none;
+  padding: 13px 28px;
+  border-radius: 30px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 18px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+.continue-button:hover { transform: translateY(-3px); }
+@keyframes scoreAppear {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes snowFloat {
+  from { transform: translateY(0); }
+  to { transform: translateY(15px); }
+}
+@media (max-width: 550px) {
+  .game-container { padding: 18px 10px; }
+  .game-card { padding: 12px; border-radius: 18px; }
+  .tree-decoration { font-size: 35px; }
+  .tagline { font-size: 12px; }
+  .instructions { font-size: 11px; }
+  .control-hint { font-size: 9px; }
+}
+.snowfall {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+.snowfall span {
+  position: absolute;
+  top: -30px;
+  color: white;
+  font-size: 20px;
+  opacity: 0.7;
+  animation: snowfall 8s linear infinite;
+}
+.snowfall span:nth-child(1) { left: 5%; animation-delay: 0s; }
+.snowfall span:nth-child(2) { left: 15%; animation-delay: 2s; }
+.snowfall span:nth-child(3) { left: 25%; animation-delay: 4s; }
+.snowfall span:nth-child(4) { left: 35%; animation-delay: 1s; }
+.snowfall span:nth-child(5) { left: 45%; animation-delay: 3s; }
+.snowfall span:nth-child(6) { left: 55%; animation-delay: 5s; }
+.snowfall span:nth-child(7) { left: 65%; animation-delay: 1.5s; }
+.snowfall span:nth-child(8) { left: 75%; animation-delay: 3.5s; }
+.snowfall span:nth-child(9) { left: 85%; animation-delay: 2.5s; }
+.snowfall span:nth-child(10) { left: 95%; animation-delay: 4.5s; }
+.snowfall span:nth-child(11) { left: 40%; animation-delay: 6s; }
+.snowfall span:nth-child(12) { left: 80%; animation-delay: 6.5s; }
+@keyframes snowfall {
+  0% { transform: translateY(-30px) rotate(0deg); }
+  100% { transform: translateY(110vh) rotate(360deg); }
+}
+button:disabled { opacity: 0.4; }
