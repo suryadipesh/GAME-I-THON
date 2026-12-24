@@ -91,3 +91,36 @@ function moveItem(step) {
     newItem();
   }
 }
+
+function draw() {
+  ctx.clearRect(0, 0, 600, 300);
+  ctx.fillStyle = "#3a9d23";
+  ctx.fillRect(0, 260, 600, 40);
+  ctx.fillStyle = "#ff7a00";
+  ctx.fillRect(80, playerY, 40, 40);
+  ctx.fillStyle = "#2b1400";
+  ctx.fillRect(97, playerY + 8, 6, 6);
+  ctx.fillRect(110, playerY + 8, 6, 6);
+  var mouth = volume > LOUDNESS || holding ? 14 : 4;
+  ctx.fillRect(100, playerY + 22, 14, mouth);
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = "34px sans-serif";
+  if (playing) ctx.fillText(item.icon, item.x, item.y);
+  if (Date.now() < feedbackUntil) {
+    ctx.globalAlpha = Math.min(1, (feedbackUntil - Date.now()) / 300);
+    ctx.fillStyle = feedbackColor;
+    ctx.font = "bold 28px sans-serif";
+    ctx.fillText(feedbackText, 300, 90);
+    ctx.globalAlpha = 1;
+  }
+  ctx.fillStyle = "#2b1400";
+  ctx.font = "bold 22px sans-serif";
+  ctx.fillText("Score " + score, 70, 25);
+  ctx.fillText("Time " + Math.ceil(timeLeft), 300, 25);
+  ctx.fillText("Best " + best, 530, 25);
+  ctx.fillStyle = "#ffd60a";
+  ctx.fillRect(20, 272, Math.min(volume, 100) * 2, 16);
+  ctx.fillStyle = "white";
+  ctx.fillRect(20 + LOUDNESS * 2, 268, 3, 24);
+}
