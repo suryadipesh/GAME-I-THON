@@ -53,3 +53,41 @@ function getVolume() {
   }
   return loudest;
 }
+function newItem() {
+  var isChilli = Math.random() < 0.25;
+  item.x = 600;
+  item.y = 100 + Math.random() * 80;
+  item.icon = isChilli ? "🌶️" : SNACKS[Math.floor(Math.random() * SNACKS.length)];
+  item.points = isChilli ? -2 : 1;
+}
+function movePlayer(step) {
+  var shouting = volume > LOUDNESS || holding;
+  if (shouting && playerY == GROUND && speed == 0) {
+    speed = -13;
+  }
+  var gravity = shouting ? 0.6 : 1.2;
+  speed += gravity * step;
+  playerY += speed * step;
+  if (playerY >= GROUND) {
+    playerY = GROUND;
+    speed = 0;
+  }
+}
+function moveItem(step) {
+  item.x -= (5 + score / 5) * step;
+  var touched = Math.abs(item.x - 100) < 35 &&
+                Math.abs(item.y - (playerY + 20)) < 35;
+  if (touched) {
+    score = Math.max(0, score + item.points);
+    if (item.points > 0) {
+      showFeedback("✨ YUMMY! +1", "#16a34a");
+      message.textContent = "🎉 Yummy! You caught a snack!";
+    } else {
+      showFeedback("⚠️ HOT! -2", "#dc2626");
+      message.textContent = "🌶️ Ouch! That chilli was spicy!";
+    }
+  }
+  if (touched || item.x < -20) {
+    newItem();
+  }
+}
