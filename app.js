@@ -166,3 +166,24 @@ function endGame() {
   button.disabled = false;
   message.textContent = "🎉 Game completed!";
 }
+button.onclick = function () {
+  startMic();
+};
+continueButton.onclick = function () {
+  startGame();
+};
+canvas.onpointerdown = function () {
+  if (playing) holding = true;
+};
+window.onpointerup = function () { holding = false; };
+window.onpointercancel = function () { holding = false; };
+window.onkeydown = function (e) {
+  if (e.code == "Space" && playing) {
+    e.preventDefault();
+    holding = true;
+  }
+};
+window.onkeyup = function (e) {
+  if (e.code == "Space") holding = false;
+};
+draw();
