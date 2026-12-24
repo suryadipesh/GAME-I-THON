@@ -8,7 +8,42 @@
 </head>
 <body>
   <main>
-
+    <div class="game-container">
+    <header class="game-header">
+        <div class="tree-decoration">🎄</div>
+        <div class="header-content">
+        <p class="edition">✨ CHRISTMAS EDITION ✨</p>
+        <h1>Snack Saga</h1>
+        <p class="tagline">
+            Shout to jump. Keep shouting to go higher!
+        </p>
+        <p class="instructions">
+            🍪 Eat the snacks &nbsp; | &nbsp; 🌶️ Avoid the chilli
+        </p>
+        </div>
+        <div class="tree-decoration">🎄</div>
+    </header>
+    <!-- Game area -->
+    <section class="game-card">
+        <div class="game-label">
+        <span>🎅 FESTIVE CHALLENGE</span>
+        <span class="live-label">● LIVE GAME</span>
+        </div>
+        <canvas id="game" width="600" height="300"></canvas>
+        <div class="game-status">
+        <p id="status">🎤 Get ready to shout!</p>
+        </div>
+        <button id="start" class="start-button">
+        🎮 Start Game
+        </button>
+        <p class="control-hint">
+        🎤 Use your voice &nbsp; • &nbsp; Hold screen &nbsp; • &nbsp; Press Space
+        </p>
+    </section>
+    <footer class="game-footer">
+        <p>❄️ Made for festive fun ❄️</p>
+    </footer>
+    </div>
   </main>
   <script src="script.js"></script>
 </body>
