@@ -124,3 +124,45 @@ function draw() {
   ctx.fillStyle = "white";
   ctx.fillRect(20 + LOUDNESS * 2, 268, 3, 24);
 }
+function loop(now) {
+  if (!playing) return;
+
+  var step = Math.min((now - lastTime) / 16.7, 3);
+  lastTime = now;
+  volume = getVolume();
+
+  movePlayer(step);
+  moveItem(step);
+  timeLeft = Math.max(0, timeLeft - step / 60);
+  draw();
+
+  if (timeLeft <= 0) {
+    endGame();
+    return;
+  }
+
+  requestAnimationFrame(loop);
+}
+function startGame() {
+  score = 0;
+  timeLeft = GAME_TIME;
+  playerY = GROUND;
+  speed = 0;
+  playing = true;
+  newItem();
+  lastTime = performance.now();
+  requestAnimationFrame(loop);
+
+  scoreboard.style.display = "none";
+  button.style.display = "none";
+  message.textContent = "🎤 Speak loudly to jump!";
+}
+function endGame() {
+  playing = false;
+  best = Math.max(best, score);
+  finalScore.textContent = score;
+  bestScoreText.textContent = "🏆 Best Score: " + best;
+  scoreboard.style.display = "block";
+  button.disabled = false;
+  message.textContent = "🎉 Game completed!";
+}
